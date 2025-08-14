@@ -35,16 +35,23 @@ public class StopWatch {
     }
     
     public void record(int minutes) {
-        if(minutes >= 0){
+        if(minutes >= 0)
             this.minutes += minutes;
-        }
-        if(minutes < 0){
+        else
             this.minutes += 0;
-        }
+        checkTheMinutes();
+        checkTheHours();
+    }
+    
+    
+    private void checkTheMinutes() {
         while(this.minutes >= 60){
             this.minutes -= 60;
             this.hours ++;
         }
+    }
+    
+    private void checkTheHours() {
         while(this.hours >= this.dailyWorkingHours){
             this.hours -= dailyWorkingHours;
             this.days ++;
@@ -54,5 +61,4 @@ public class StopWatch {
             this.days ++;
         }
     }
-    
 }
