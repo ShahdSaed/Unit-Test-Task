@@ -23,7 +23,7 @@ public class AccountManagerImpl implements AccountManager {
         if (expectedBalance < 0) {
             if (!customer.isCreditAllowed()) {
                 return "insufficient account balance";
-            } else if (expectedBalance > MAX_CREDIT && !customer.isVip()) {
+            } else if ((expectedBalance*-1) > customer.getMaxCredit() && !customer.isVip()) {
                 return "maximum credit exceeded";
             }
         }

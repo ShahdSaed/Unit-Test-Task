@@ -4,7 +4,9 @@
  */
 package test;
 
+import java.util.Map;
 import org.junit.jupiter.api.Test;
+import static org.mockito.Mockito.*;
 
 /**
  *
@@ -14,33 +16,33 @@ import org.junit.jupiter.api.Test;
 public class MockitoTest {
 
     @Test void test() {
-//        Map map = mock(Map.class);
+    Map map = mock(Map.class);
 
-//        map.put("k", "v");
-//
-//        when(map.get("k"))
-//                .thenReturn("ABC")
-//                .thenReturn("XYZ");
-//
-//        System.out.println(map.get("k"));
-//        System.out.println(map.get("k"));
+    map.put("k", "v");
+
+    when(map.get("k"))
+            .thenReturn("ABC")
+            .thenReturn("XYZ");
+
+    System.out.println(map.get("k"));
+    System.out.println(map.get("k"));
 
 
-//        final int counter = 0;
-//        when(map.get(any()))
-//                .thenAnswer(iom -> {
-//                    String key = iom.getArgument(0, String.class);
-//                    return "VALUE_OF_" + (counter);
-//                });
-//
-//        System.out.println(map.get("A"));
-//        System.out.println(map.get("B"));
-//        System.out.println(map.get("C"));
+    final int counter = 0;
+    when(map.get(any()))
+            .thenAnswer(iom -> {
+                String key = iom.getArgument(0, String.class);
+                return "VALUE_OF_" + (counter);
+            });
 
-//        Mockito.verify(map).put(ArgumentMatchers.eq("k"), ArgumentMatchers.any());
+    System.out.println(map.get("A"));
+    System.out.println(map.get("B"));
+    System.out.println(map.get("C"));
 
-//        verify(map, times(2)).put(eq("k"), any());
-//        verifyNoInteractions(map);
+    verify(map).put(eq("k"), any());
+
+    verify(map, times(2)).put(eq("k"), any());
+    verifyNoInteractions(map);
 
     }
 

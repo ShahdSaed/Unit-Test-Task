@@ -14,7 +14,15 @@ public class Customer {
     private String name;
     private int balance;
     private boolean creditAllowed;
-//    private int maxCredit = 0;
+    private int maxCredit = 0;
+
+    public int getMaxCredit() {
+        return maxCredit;
+    }
+
+    public void setMaxCredit(int maxCredit) {
+        this.maxCredit = maxCredit;
+    }
     private boolean vip;
 
     public String getName() {
