@@ -1,27 +1,19 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package test.store;
 
 import com.mycompany.unit.testing.account.*;
 import com.mycompany.unit.testing.store.*;
 import org.junit.jupiter.api.*;
 
-/**
- *
- * @author Shahd
- */
-
 public class StoreTest {
 
     @Test
-    void test() {
+    void buy_shouldReduceQuantity_whenProductIsAvailableAndPaymentSuccess() {
         // Arrange
-        AccountManager accountManager = new AccountManagerStub();
+        AccountManager accountManager = new AccountManagerSuccessStub();
         Store store = new StoreImpl(accountManager);
         Product product = new Product();
         product.setQuantity(4);
+        product.setPrice(100);
         Customer customer = new Customer();
 
         // Act
@@ -31,11 +23,48 @@ public class StoreTest {
         Assertions.assertEquals(3, product.getQuantity());
     }
 
-    static class AccountManagerStub implements AccountManager {
+    @Test
+    void buy_shouldThrowException_whenProductOutOfStock() {
+        // Arrange
+        AccountManager accountManager = new AccountManagerSuccessStub();
+        Store store = new StoreImpl(accountManager);
+        Product product = new Product();
+        product.setQuantity(0);
+        product.setPrice(100);
+        Customer customer = new Customer();
 
+        // Act
+        RuntimeException exception = Assertions.assertThrows(RuntimeException.class, () -> {
+            store.buy(product, customer);
+        });
+
+        // Assert
+        Assertions.assertEquals("Product out of stock", exception.getMessage());
+    }
+
+    @Test
+    void buy_shouldThrowException_whenWithdrawFails() {
+        // Arrange
+        AccountManager accountManager = new AccountManagerFailStub();
+        Store store = new StoreImpl(accountManager);
+        Product product = new Product();
+        product.setQuantity(1);
+        product.setPrice(80);
+        Customer customer = new Customer();
+
+        // Act
+        RuntimeException exception = Assertions.assertThrows(RuntimeException.class, () -> {
+            store.buy(product, customer);
+        });
+        
+        // Assert
+        Assertions.assertEquals("Payment failure: fail", exception.getMessage());
+        Assertions.assertEquals(1, product.getQuantity());
+    }
+
+    static class AccountManagerSuccessStub implements AccountManager {
         @Override
         public void deposit(Customer customer, int amount) {
-
         }
 
         @Override
@@ -44,5 +73,14 @@ public class StoreTest {
         }
     }
 
-}
+    static class AccountManagerFailStub implements AccountManager {
+        @Override
+        public void deposit(Customer customer, int amount) {
+        }
 
+        @Override
+        public String withdraw(Customer customer, int amount) {
+            return "fail";
+        }
+    }
+}
